@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: git-agent-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: git_agent
+      POSTGRES_PASSWORD: git_agent
+      POSTGRES_DB: git_agent
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U git_agent -d git_agent"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
